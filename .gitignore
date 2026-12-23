@@ -1,0 +1,21 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local SQLite indexes (live in ~/.cgm/dbs/, never in the repo)
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+.DS_Store
+
+# Packaging build output
+build/
+dist/
+*.egg-info/
+
+# Local IDE settings
+.idea/
+.vscode/

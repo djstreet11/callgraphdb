@@ -1,0 +1,5 @@
+{
+  // Nuxt generates the real one; paths are what cgm reads.
+  "extends": "./.nuxt/tsconfig.json",
+  "compilerOptions": { "paths": { "@lib/*": ["./lib/*"] } }
+}

@@ -1,0 +1,508 @@
+# files (52)
+api/app/Contracts/Publisher.php	0
+api/app/Events/PostPublished.php	0
+api/app/Http/Controllers/Controller.php	0
+api/app/Http/Controllers/HealthController.php	0
+api/app/Http/Controllers/PostController.php	0
+api/app/Jobs/IndexPost.php	0
+api/app/Listeners/NotifyFollowers.php	0
+api/app/Models/Post.php	0
+api/app/Models/User.php	0
+api/app/Policies/PostPolicy.php	0
+api/app/Providers/AppServiceProvider.php	0
+api/app/Providers/AuthServiceProvider.php	0
+api/app/Providers/EventServiceProvider.php	0
+api/app/Services/PostService.php	0
+api/app/Services/SearchClient.php	0
+api/config/auth.php	0
+api/resources/views/layouts/app.blade.php	0
+api/resources/views/posts/index.blade.php	0
+api/routes/api.php	0
+api/routes/web.php	0
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	0
+api/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php	0
+api/vendor/laravel/framework/src/Illuminate/auth.php	0
+api/vendor/laravel/framework/src/Illuminate/framework.php	0
+frontend/components/PostCard.vue	0
+frontend/composables/useApi.ts	0
+frontend/lib/format.ts	0
+frontend/nuxt.config.ts	0
+frontend/pages/index.vue	0
+frontend/pages/posts/[id].vue	0
+frontend/server/api/ping.get.ts	0
+frontend/server/api/time.get.ts	0
+frontend/server/utils/clock.ts	0
+frontend/stores/posts.ts	0
+legacy/.ide_stubs.php	0
+legacy/forms/FormRegistry.php	0
+legacy/forms/OrderForm.php	0
+legacy/index.php	0
+legacy/libraries/Application.php	0
+legacy/libraries/Config.php	0
+legacy/libraries/Db.php	0
+legacy/modules/Kernel.php	0
+legacy/modules/documents/CustomerRef.php	0
+legacy/modules/documents/OrderRef.php	0
+legacy/modules/functions.php	0
+legacy/modules/managers/BaseManager.php	0
+legacy/modules/managers/CustomersManager.php	0
+legacy/modules/managers/OrdersManager.php	0
+legacy/pages/home.php	0
+legacy/static/OrderGrid.js	0
+legacy/static/main.js	0
+legacy/templates/OrderForm.js	0
+# symbols (231)
+api/app/Contracts/Publisher.php	6	9	interface	App\\Contracts\\Publisher	interface Publisher		0	0		
+api/app/Contracts/Publisher.php	8	8	method	App\\Contracts\\Publisher::publish	public function publish(Post $post): void	public	0	1	App\\Contracts\\Publisher	
+api/app/Events/PostPublished.php	7	12	class	App\\Events\\PostPublished	class PostPublished		0	0		
+api/app/Events/PostPublished.php	11	11	method	App\\Events\\PostPublished::__construct	public function __construct(public Post $post)	public	0	0	App\\Events\\PostPublished	
+api/app/Events/PostPublished.php	11	11	property	App\\Events\\PostPublished::$post	public Post $post	public	0	0	App\\Events\\PostPublished	\\App\\Models\\Post
+api/app/Http/Controllers/Controller.php	4	6	class	App\\Http\\Controllers\\Controller	abstract class Controller		0	1		
+api/app/Http/Controllers/HealthController.php	4	10	class	App\\Http\\Controllers\\HealthController	class HealthController extends Controller		0	0		
+api/app/Http/Controllers/HealthController.php	6	9	method	App\\Http\\Controllers\\HealthController::__invoke	public function __invoke()	public	0	0	App\\Http\\Controllers\\HealthController	
+api/app/Http/Controllers/PostController.php	8	28	class	App\\Http\\Controllers\\PostController	class PostController extends Controller		0	0		
+api/app/Http/Controllers/PostController.php	10	14	method	App\\Http\\Controllers\\PostController::index	public function index(Request $request)	public	0	0	App\\Http\\Controllers\\PostController	{"ns":"App\\\\Http\\\\Controllers","cls":"App\\\\Http\\\\Controllers\\\\PostController","a":{},"r":[["func","view",[false,false]]]}
+api/app/Http/Controllers/PostController.php	16	19	method	App\\Http\\Controllers\\PostController::show	public function show(int $id)	public	0	0	App\\Http\\Controllers\\PostController	{"ns":"App\\\\Http\\\\Controllers","cls":"App\\\\Http\\\\Controllers\\\\PostController","a":{"Post":"App\\\\Models\\\\Post"},"r":[["call",["call",["class","Post"],"query",[]],"find",[false]]]}
+api/app/Http/Controllers/PostController.php	21	27	method	App\\Http\\Controllers\\PostController::publish	public function publish(int $id, Publisher $publisher)	public	0	0	App\\Http\\Controllers\\PostController	{"ns":"App\\\\Http\\\\Controllers","cls":"App\\\\Http\\\\Controllers\\\\PostController","a":{},"r":[["call",["func","redirect",[]],"route",[false]]]}
+api/app/Jobs/IndexPost.php	7	17	class	App\\Jobs\\IndexPost	class IndexPost		0	0		
+api/app/Jobs/IndexPost.php	11	11	method	App\\Jobs\\IndexPost::__construct	public function __construct(private int $postId)	public	0	0	App\\Jobs\\IndexPost	
+api/app/Jobs/IndexPost.php	11	11	property	App\\Jobs\\IndexPost::$postId	private int $postId	private	0	0	App\\Jobs\\IndexPost	
+api/app/Jobs/IndexPost.php	13	16	method	App\\Jobs\\IndexPost::handle	public function handle(SearchClient $search): void	public	0	0	App\\Jobs\\IndexPost	
+api/app/Listeners/NotifyFollowers.php	6	14	class	App\\Listeners\\NotifyFollowers	class NotifyFollowers		0	0		
+api/app/Listeners/NotifyFollowers.php	8	13	method	App\\Listeners\\NotifyFollowers::handle	public function handle(PostPublished $event): void	public	0	0	App\\Listeners\\NotifyFollowers	
+api/app/Models/Post.php	7	33	class	App\\Models\\Post	class Post extends Model		0	0		
+api/app/Models/Post.php	11	11	property	App\\Models\\Post::$casts	protected $casts = ['published_at' => 'datetime']	protected	0	0	App\\Models\\Post	
+api/app/Models/Post.php	13	16	method	App\\Models\\Post::author	public function author()	public	0	0	App\\Models\\Post	\\Illuminate\\Database\\Eloquent\\Relations\\BelongsTo<\\App\\Models\\User>
+api/app/Models/Post.php	18	21	method	App\\Models\\Post::scopePublished	public function scopePublished($query)	public	0	0	App\\Models\\Post	{"ns":"App\\\\Models","cls":"App\\\\Models\\\\Post","a":{},"r":[["call",["scope","\\\\App\\\\Models\\\\Post",null],"where",[false,false]]]}
+api/app/Models/Post.php	23	26	method	App\\Models\\Post::getExcerptAttribute	public function getExcerptAttribute()	public	0	0	App\\Models\\Post	{"ns":"App\\\\Models","cls":"App\\\\Models\\\\Post","a":{},"r":[["func","substr",[false,false,false]]]}
+api/app/Models/Post.php	28	32	method	App\\Models\\Post::publish	public function publish(): void	public	0	0	App\\Models\\Post	
+api/app/Models/User.php	6	19	class	App\\Models\\User	class User extends Model		0	0		
+api/app/Models/User.php	8	8	property	App\\Models\\User::$casts	protected $casts = ['last_seen_at' => 'datetime']	protected	0	0	App\\Models\\User	
+api/app/Models/User.php	10	13	method	App\\Models\\User::posts	public function posts()	public	0	0	App\\Models\\User	\\Illuminate\\Database\\Eloquent\\Relations\\HasMany<\\App\\Models\\Post>
+api/app/Models/User.php	15	18	method	App\\Models\\User::followers	public function followers()	public	0	0	App\\Models\\User	\\Illuminate\\Database\\Eloquent\\Relations\\HasMany<\\App\\Models\\User>
+api/app/Policies/PostPolicy.php	7	13	class	App\\Policies\\PostPolicy	class PostPolicy		0	0		
+api/app/Policies/PostPolicy.php	9	12	method	App\\Policies\\PostPolicy::publish	public function publish(User $user, Post $post): bool	public	0	0	App\\Policies\\PostPolicy	
+api/app/Providers/AppServiceProvider.php	8	14	class	App\\Providers\\AppServiceProvider	class AppServiceProvider extends ServiceProvider		0	0		
+api/app/Providers/AppServiceProvider.php	10	13	method	App\\Providers\\AppServiceProvider::register	public function register(): void	public	0	0	App\\Providers\\AppServiceProvider	
+api/app/Providers/AuthServiceProvider.php	8	13	class	App\\Providers\\AuthServiceProvider	class AuthServiceProvider extends ServiceProvider		0	0		
+api/app/Providers/AuthServiceProvider.php	10	12	property	App\\Providers\\AuthServiceProvider::$policies	protected $policies = [ Post::class => PostPolicy::class, ]	protected	0	0	App\\Providers\\AuthServiceProvider	
+api/app/Providers/EventServiceProvider.php	8	13	class	App\\Providers\\EventServiceProvider	class EventServiceProvider extends ServiceProvider		0	0		
+api/app/Providers/EventServiceProvider.php	10	12	property	App\\Providers\\EventServiceProvider::$listen	protected $listen = [ PostPublished::class => [NotifyFollowers::class], ]	protected	0	0	App\\Providers\\EventServiceProvider	
+api/app/Services/PostService.php	10	36	class	App\\Services\\PostService	class PostService implements Publisher		0	0		
+api/app/Services/PostService.php	12	12	method	App\\Services\\PostService::__construct	public function __construct(private SearchClient $search)	public	0	0	App\\Services\\PostService	
+api/app/Services/PostService.php	12	12	property	App\\Services\\PostService::$search	private SearchClient $search	private	0	0	App\\Services\\PostService	\\App\\Services\\SearchClient
+api/app/Services/PostService.php	14	20	method	App\\Services\\PostService::publish	public function publish(Post $post): void	public	0	0	App\\Services\\PostService	
+api/app/Services/PostService.php	23	26	method	App\\Services\\PostService::latestFor	public function latestFor(User $user)	public	0	0	App\\Services\\PostService	\\Illuminate\\Database\\Eloquent\\Collection<\\App\\Models\\Post>
+api/app/Services/PostService.php	28	35	method	App\\Services\\PostService::countFor	public function countFor(User $user): int	public	0	0	App\\Services\\PostService	
+api/app/Services/SearchClient.php	4	10	class	App\\Services\\SearchClient	class SearchClient		0	0		
+api/app/Services/SearchClient.php	6	9	method	App\\Services\\SearchClient::index	public function index(int $id, string $text): bool	public	0	0	App\\Services\\SearchClient	
+api/resources/views/layouts/app.blade.php	1	7	file	file:api/resources/views/layouts/app.blade.php	file api/resources/views/layouts/app.blade.php		0	0		
+api/resources/views/posts/index.blade.php	1	14	file	file:api/resources/views/posts/index.blade.php	file api/resources/views/posts/index.blade.php		0	0		
+api/routes/api.php	1	8	file	file:api/routes/api.php	file api/routes/api.php		0	0		
+api/routes/api.php	6	6	route	route:GET /posts/{id}	GET /posts/{id} -> App\\Http\\Controllers\\PostController@show		0	0		
+api/routes/api.php	7	7	route	route:GET /health	GET /health -> App\\Http\\Controllers\\HealthController@__invoke		0	0		
+api/routes/web.php	1	7	file	file:api/routes/web.php	file api/routes/web.php		0	0		
+api/routes/web.php	5	5	route	route:GET /posts	GET /posts name=posts.index -> App\\Http\\Controllers\\PostController@index		0	0		
+api/routes/web.php	6	6	route	route:POST /posts/{id}/publish	POST /posts/{id}/publish name=posts.publish -> App\\Http\\Controllers\\PostController@publish		0	0		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	3	9	class	Illuminate\\Database\\Query\\Builder	class Builder		0	0		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	5	5	method	Illuminate\\Database\\Query\\Builder::select	public function select($c)	public	0	0	Illuminate\\Database\\Query\\Builder	static
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	6	6	method	Illuminate\\Database\\Query\\Builder::count	public function count()	public	0	0	Illuminate\\Database\\Query\\Builder	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	8	8	method	Illuminate\\Database\\Query\\Builder::dynamicWhere	public function dynamicWhere($method, $parameters)	public	0	0	Illuminate\\Database\\Query\\Builder	static
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	12	22	class	Illuminate\\Support\\Collection	class Collection		0	0		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	13	13	method	Illuminate\\Support\\Collection::sum	public function sum($k)	public	0	0	Illuminate\\Support\\Collection	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	15	15	method	Illuminate\\Support\\Collection::filter	public function filter()	public	0	0	Illuminate\\Support\\Collection	static
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	17	17	method	Illuminate\\Support\\Collection::last	public function last()	public	0	0	Illuminate\\Support\\Collection	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	19	19	method	Illuminate\\Support\\Collection::map	public function map($c)	public	0	0	Illuminate\\Support\\Collection	static
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	21	21	method	Illuminate\\Support\\Collection::keys	public function keys()	public	0	0	Illuminate\\Support\\Collection	static
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	23	27	class	Illuminate\\Support\\Carbon	class Carbon		0	0		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	24	24	method	Illuminate\\Support\\Carbon::addDay	public function addDay(): static	public	0	0	Illuminate\\Support\\Carbon	static
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	26	26	method	Illuminate\\Support\\Carbon::get	public function get($k)	public	0	0	Illuminate\\Support\\Carbon	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	30	39	class	Illuminate\\Database\\Eloquent\\Builder	class Builder		0	0		\\Illuminate\\Database\\Query\\Builder
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	32	32	method	Illuminate\\Database\\Eloquent\\Builder::where	public function where($c)	public	0	0	Illuminate\\Database\\Eloquent\\Builder	static
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	34	34	method	Illuminate\\Database\\Eloquent\\Builder::get	public function get()	public	0	0	Illuminate\\Database\\Eloquent\\Builder	\\Illuminate\\Database\\Eloquent\\Collection
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	36	36	method	Illuminate\\Database\\Eloquent\\Builder::first	public function first()	public	0	0	Illuminate\\Database\\Eloquent\\Builder	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	37	37	method	Illuminate\\Database\\Eloquent\\Builder::find	public function find($id)	public	0	0	Illuminate\\Database\\Eloquent\\Builder	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	38	38	method	Illuminate\\Database\\Eloquent\\Builder::__call	public function __call($m, $a)	public	0	0	Illuminate\\Database\\Eloquent\\Builder	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	40	40	class	Illuminate\\Database\\Eloquent\\Collection	class Collection extends \\Illuminate\\Support\\Collection		0	0		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	41	52	class	Illuminate\\Database\\Eloquent\\Model	abstract class Model		0	1		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	43	43	method	Illuminate\\Database\\Eloquent\\Model::query	public static function query()	public	1	0	Illuminate\\Database\\Eloquent\\Model	\\Illuminate\\Database\\Eloquent\\Builder
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	45	45	method	Illuminate\\Database\\Eloquent\\Model::all	public static function all()	public	1	0	Illuminate\\Database\\Eloquent\\Model	\\Illuminate\\Database\\Eloquent\\Collection
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	46	46	method	Illuminate\\Database\\Eloquent\\Model::save	public function save()	public	0	0	Illuminate\\Database\\Eloquent\\Model	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	48	48	method	Illuminate\\Database\\Eloquent\\Model::hasMany	public function hasMany($related)	public	0	0	Illuminate\\Database\\Eloquent\\Model	\\Illuminate\\Database\\Eloquent\\Relations\\HasMany
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	49	49	method	Illuminate\\Database\\Eloquent\\Model::belongsTo	public function belongsTo($related)	public	0	0	Illuminate\\Database\\Eloquent\\Model	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	50	50	method	Illuminate\\Database\\Eloquent\\Model::__call	public function __call($m, $a)	public	0	0	Illuminate\\Database\\Eloquent\\Model	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	51	51	method	Illuminate\\Database\\Eloquent\\Model::__callStatic	public static function __callStatic($m, $a)	public	1	0	Illuminate\\Database\\Eloquent\\Model	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	54	54	class	Illuminate\\Database\\Eloquent\\Relations\\Relation	abstract class Relation		0	1		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	54	54	method	Illuminate\\Database\\Eloquent\\Relations\\Relation::getResults	public function getResults()	public	0	0	Illuminate\\Database\\Eloquent\\Relations\\Relation	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	55	55	class	Illuminate\\Database\\Eloquent\\Relations\\HasMany	class HasMany extends Relation		0	0		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	55	55	method	Illuminate\\Database\\Eloquent\\Relations\\HasMany::create	public function create(array $a)	public	0	0	Illuminate\\Database\\Eloquent\\Relations\\HasMany	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	56	56	class	Illuminate\\Database\\Eloquent\\Relations\\BelongsTo	class BelongsTo extends Relation		0	0		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	56	56	method	Illuminate\\Database\\Eloquent\\Relations\\BelongsTo::associate	public function associate($m)	public	0	0	Illuminate\\Database\\Eloquent\\Relations\\BelongsTo	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	58	58	class	Illuminate\\Database\\Query\\JoinClause	class JoinClause extends Builder		0	0		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	58	58	method	Illuminate\\Database\\Query\\JoinClause::on	public function on($a)	public	0	0	Illuminate\\Database\\Query\\JoinClause	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	60	60	method	Illuminate\\Database\\Eloquent\\SoftDeletes::restore	public function restore()	public	0	0	Illuminate\\Database\\Eloquent\\SoftDeletes	
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	60	60	trait	Illuminate\\Database\\Eloquent\\SoftDeletes	trait SoftDeletes		0	0		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	61	61	class	Illuminate\\Database\\Eloquent\\SoftDeletingScope	class SoftDeletingScope		0	0		
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	61	61	method	Illuminate\\Database\\Eloquent\\SoftDeletingScope::addWithTrashed	protected function addWithTrashed($builder)	protected	0	0	Illuminate\\Database\\Eloquent\\SoftDeletingScope	
+api/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php	1	26	file	file:api/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php	file api/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php		0	0		
+api/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php	3	3	function	global\\app	function app($abstract = null)		0	0		
+api/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php	6	6	function	global\\resolve	function resolve($name)		0	0		
+api/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php	10	10	function	global\\now	function now($tz = null)		0	0		\\Illuminate\\Support\\Carbon
+api/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php	16	16	function	global\\redirect	function redirect($to = null, $status = 302): Redirector|RedirectResponse		0	0		?0:\\Illuminate\\Routing\\Redirector:\\Illuminate\\Http\\RedirectResponse
+api/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php	20	20	function	global\\session	function session($key = null, $default = null)		0	0		?0:\\Illuminate\\Session\\SessionManager:
+api/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php	24	24	function	global\\auth	function auth($guard = null)		0	0		?0:\\Illuminate\\Contracts\\Auth\\Factory:\\Illuminate\\Contracts\\Auth\\Guard
+api/vendor/laravel/framework/src/Illuminate/auth.php	3	3	interface	Illuminate\\Contracts\\Auth\\StatefulGuard	interface StatefulGuard extends Guard		0	0		
+api/vendor/laravel/framework/src/Illuminate/auth.php	3	3	method	Illuminate\\Contracts\\Auth\\StatefulGuard::logout	public function logout()	public	0	1	Illuminate\\Contracts\\Auth\\StatefulGuard	
+api/vendor/laravel/framework/src/Illuminate/auth.php	6	9	class	Illuminate\\Http\\Request	class Request		0	0		
+api/vendor/laravel/framework/src/Illuminate/auth.php	8	8	method	Illuminate\\Http\\Request::user	public function user($guard = null)	public	0	0	Illuminate\\Http\\Request	
+api/vendor/laravel/framework/src/Illuminate/auth.php	12	14	class	Illuminate\\Support\\Facades\\Auth	class Auth extends Facade		0	0		auth
+api/vendor/laravel/framework/src/Illuminate/auth.php	13	13	method	Illuminate\\Support\\Facades\\Auth::getFacadeAccessor	protected static function getFacadeAccessor()	protected	1	0	Illuminate\\Support\\Facades\\Auth	
+api/vendor/laravel/framework/src/Illuminate/framework.php	3	6	class	Illuminate\\Container\\Container	class Container		0	0		
+api/vendor/laravel/framework/src/Illuminate/framework.php	4	4	method	Illuminate\\Container\\Container::make	public function make($abstract)	public	0	0	Illuminate\\Container\\Container	
+api/vendor/laravel/framework/src/Illuminate/framework.php	5	5	method	Illuminate\\Container\\Container::singleton	public function singleton($abstract, $concrete = null)	public	0	0	Illuminate\\Container\\Container	
+api/vendor/laravel/framework/src/Illuminate/framework.php	10	22	class	Illuminate\\Foundation\\Application	class Application extends Container		0	0		
+api/vendor/laravel/framework/src/Illuminate/framework.php	11	11	method	Illuminate\\Foundation\\Application::runningInConsole	public function runningInConsole()	public	0	0	Illuminate\\Foundation\\Application	
+api/vendor/laravel/framework/src/Illuminate/framework.php	12	21	method	Illuminate\\Foundation\\Application::registerCoreContainerAliases	public function registerCoreContainerAliases()	public	0	0	Illuminate\\Foundation\\Application	
+api/vendor/laravel/framework/src/Illuminate/framework.php	25	25	interface	Illuminate\\Contracts\\Auth\\Factory	interface Factory		0	0		
+api/vendor/laravel/framework/src/Illuminate/framework.php	25	25	method	Illuminate\\Contracts\\Auth\\Factory::guard	public function guard($name = null)	public	0	1	Illuminate\\Contracts\\Auth\\Factory	
+api/vendor/laravel/framework/src/Illuminate/framework.php	26	26	interface	Illuminate\\Contracts\\Auth\\Guard	interface Guard		0	0		
+api/vendor/laravel/framework/src/Illuminate/framework.php	26	26	method	Illuminate\\Contracts\\Auth\\Guard::user	public function user()	public	0	1	Illuminate\\Contracts\\Auth\\Guard	
+api/vendor/laravel/framework/src/Illuminate/framework.php	30	32	class	Illuminate\\Auth\\AuthManager	class AuthManager implements \\Illuminate\\Contracts\\Auth\\Factory		0	0		\\Illuminate\\Contracts\\Auth\\Guard
+api/vendor/laravel/framework/src/Illuminate/framework.php	31	31	method	Illuminate\\Auth\\AuthManager::guard	public function guard($name = null)	public	0	0	Illuminate\\Auth\\AuthManager	
+api/vendor/laravel/framework/src/Illuminate/framework.php	35	39	class	Illuminate\\Support\\Facades\\Facade	class Facade		0	0		
+api/vendor/laravel/framework/src/Illuminate/framework.php	36	38	method	Illuminate\\Support\\Facades\\Facade::defaultAliases	public static function defaultAliases()	public	1	0	Illuminate\\Support\\Facades\\Facade	{"ns":"Illuminate\\\\Support\\\\Facades","cls":"Illuminate\\\\Support\\\\Facades\\\\Facade","a":{},"r":[["func","collect",[false]]]}
+api/vendor/laravel/framework/src/Illuminate/framework.php	40	42	class	Illuminate\\Support\\Facades\\App	class App extends Facade		0	0		app
+api/vendor/laravel/framework/src/Illuminate/framework.php	41	41	method	Illuminate\\Support\\Facades\\App::getFacadeAccessor	protected static function getFacadeAccessor()	protected	1	0	Illuminate\\Support\\Facades\\App	
+api/vendor/laravel/framework/src/Illuminate/framework.php	45	48	class	Illuminate\\Support\\ServiceProvider	class ServiceProvider		0	0		
+api/vendor/laravel/framework/src/Illuminate/framework.php	47	47	property	Illuminate\\Support\\ServiceProvider::$app	protected $app	protected	0	0	Illuminate\\Support\\ServiceProvider	\\Illuminate\\Foundation\\Application
+frontend/components/PostCard.vue	1	19	file	file:frontend/components/PostCard.vue			0	0		
+frontend/components/PostCard.vue	7	9	function	frontend/components/PostCard.vue:onPublish	function onPublish()		0	0		
+frontend/composables/useApi.ts	1	17	file	file:frontend/composables/useApi.ts			0	0		
+frontend/composables/useApi.ts	1	17	function	frontend/composables/useApi.ts:useApi	function useApi()		0	0		
+frontend/composables/useApi.ts	4	6	method	frontend/composables/useApi.ts:useApi::getPost	async function getPost(id: number)		0	0	frontend/composables/useApi.ts:useApi	
+frontend/composables/useApi.ts	8	10	method	frontend/composables/useApi.ts:useApi::health	async function health()		0	0	frontend/composables/useApi.ts:useApi	
+frontend/composables/useApi.ts	12	14	method	frontend/composables/useApi.ts:useApi::publish	async function publish(id: number)		0	0	frontend/composables/useApi.ts:useApi	
+frontend/lib/format.ts	1	3	function	frontend/lib/format.ts:formatDate	function formatDate(value: string): string		0	0		
+frontend/lib/format.ts	1	7	file	file:frontend/lib/format.ts			0	0		
+frontend/lib/format.ts	5	7	function	frontend/lib/format.ts:excerpt	function excerpt(text: string, size = 80): string		0	0		
+frontend/nuxt.config.ts	1	4	constant	frontend/nuxt.config.ts:default	defineNuxtConfig({ modules: ['@pinia/nuxt'], runtimeConfig: { public: { apiBase: '/api' } }, })		0	0		
+frontend/nuxt.config.ts	1	4	file	file:frontend/nuxt.config.ts			0	0		
+frontend/pages/index.vue	1	1	route	route:PAGE /	PAGE / -> frontend/pages/index.vue		0	0		
+frontend/pages/index.vue	1	11	file	file:frontend/pages/index.vue			0	0		
+frontend/pages/posts/[id].vue	1	1	route	route:PAGE /posts/{id}	PAGE /posts/{id} -> frontend/pages/posts/[id].vue		0	0		
+frontend/pages/posts/[id].vue	1	9	file	file:frontend/pages/posts/[id].vue			0	0		
+frontend/server/api/ping.get.ts	1	1	route	route:GET /api/ping	GET /api/ping -> frontend/server/api/ping.get.ts		0	0		
+frontend/server/api/ping.get.ts	1	3	constant	frontend/server/api/ping.get.ts:default	defineEventHandler(() => { return { pong: true } })		0	0		
+frontend/server/api/ping.get.ts	1	3	file	file:frontend/server/api/ping.get.ts			0	0		
+frontend/server/api/time.get.ts	1	1	constant	frontend/server/api/time.get.ts:default	defineEventHandler(() => ({ now: nowIso() }))		0	0		
+frontend/server/api/time.get.ts	1	1	file	file:frontend/server/api/time.get.ts			0	0		
+frontend/server/api/time.get.ts	1	1	route	route:GET /api/time	GET /api/time -> frontend/server/api/time.get.ts		0	0		
+frontend/server/utils/clock.ts	1	3	file	file:frontend/server/utils/clock.ts			0	0		
+frontend/server/utils/clock.ts	1	3	function	frontend/server/utils/clock.ts:nowIso	function nowIso(): string		0	0		
+frontend/stores/posts.ts	1	17	file	file:frontend/stores/posts.ts			0	0		
+frontend/stores/posts.ts	4	17	constant	frontend/stores/posts.ts:usePostsStore	usePostsStore = defineStore('posts', { state: () => ({ items: [] as Array<{ id: number; body: string }> }), actions: { async load(id: number) { const { getPost } = useApi() const post = await getPost(id) this.items.push(post) }, summary(id: number) { const pos		0	0		
+frontend/stores/posts.ts	7	11	method	frontend/stores/posts.ts:usePostsStore::load	async load(id: number)		0	0	frontend/stores/posts.ts:usePostsStore	
+frontend/stores/posts.ts	12	15	method	frontend/stores/posts.ts:usePostsStore::summary	summary(id: number)		0	0	frontend/stores/posts.ts:usePostsStore	
+legacy/.ide_stubs.php	3	6	class	OrdersManager	class OrdersManager extends BaseManager		0	0		
+legacy/.ide_stubs.php	4	4	method	OrdersManager::getRef	function getRef($id)	public	0	0	OrdersManager	
+legacy/.ide_stubs.php	5	5	method	OrdersManager::markPaid	function markPaid($id)	public	0	0	OrdersManager	
+legacy/forms/FormRegistry.php	2	7	class	FormRegistry	class FormRegistry		0	0		
+legacy/forms/FormRegistry.php	3	6	method	FormRegistry::create	static function create($name)	public	1	0	FormRegistry	
+legacy/forms/FormRegistry.php	8	10	class	Template	class Template		0	0		
+legacy/forms/FormRegistry.php	9	9	method	Template::__construct	function __construct($name)	public	0	0	Template	
+legacy/forms/FormRegistry.php	11	21	class	ExtJSForm	abstract class ExtJSForm		0	1		
+legacy/forms/FormRegistry.php	12	15	method	ExtJSForm::getTemplate	function getTemplate($name = null)	public	0	0	ExtJSForm	{"ns":"","cls":"ExtJSForm","a":{},"r":[["class","Template"]]}
+legacy/forms/FormRegistry.php	16	20	method	ExtJSForm::handleRequest	function handleRequest($event, $data)	public	0	0	ExtJSForm	
+legacy/forms/OrderForm.php	2	12	class	OrderForm	class OrderForm extends ExtJSForm		0	0		
+legacy/forms/OrderForm.php	3	7	method	OrderForm::onSave	function onSave($data)	public	0	0	OrderForm	
+legacy/forms/OrderForm.php	8	11	method	OrderForm::onTotal	function onTotal($data)	public	0	0	OrderForm	{"ns":"","cls":"OrderForm","a":{},"r":[["call",["class","OrdersManager"],"totalOf",[false]]]}
+legacy/index.php	1	9	file	file:legacy/index.php	file legacy/index.php		0	0		
+legacy/libraries/Application.php	2	17	class	Application	class Application		0	0		
+legacy/libraries/Application.php	4	4	property	Application::$db	protected static $db	protected	1	0	Application	\\Db
+legacy/libraries/Application.php	6	11	method	Application::init	static function init()	public	1	0	Application	
+legacy/libraries/Application.php	14	16	method	Application::db	static function db()	public	1	0	Application	\\Db
+legacy/libraries/Config.php	2	5	class	Config	class Config		0	0		
+legacy/libraries/Config.php	3	3	constant	Config::DSN	const DSN = 'mysql:host=localhost;dbname=legacy'	public	1	0	Config	
+legacy/libraries/Config.php	4	4	constant	Config::PAGE_SIZE	const PAGE_SIZE = 50	public	1	0	Config	
+legacy/libraries/Db.php	2	7	class	Db	class Db		0	0		
+legacy/libraries/Db.php	3	3	property	Db::$dsn	private $dsn	private	0	0	Db	
+legacy/libraries/Db.php	4	4	method	Db::__construct	function __construct($dsn)	public	0	0	Db	
+legacy/libraries/Db.php	5	5	method	Db::query	function query($sql, $params = array())	public	0	0	Db	{"ns":"","cls":"Db","a":{},"r":[["class","DbResult"]]}
+legacy/libraries/Db.php	6	6	method	Db::lastId	function lastId()	public	0	0	Db	
+legacy/libraries/Db.php	8	13	class	DbResult	class DbResult		0	0		
+legacy/libraries/Db.php	9	9	property	DbResult::$rows	private $rows	private	0	0	DbResult	
+legacy/libraries/Db.php	10	10	method	DbResult::__construct	function __construct($rows)	public	0	0	DbResult	
+legacy/libraries/Db.php	11	11	method	DbResult::fetchAll	function fetchAll()	public	0	0	DbResult	{"ns":"","cls":"DbResult","a":{},"r":[["prop",["class","\\\\DbResult"],"$rows",null]]}
+legacy/libraries/Db.php	12	12	method	DbResult::first	function first()	public	0	0	DbResult	
+legacy/modules/Kernel.php	2	6	class	Kernel	class Kernel		0	0		
+legacy/modules/Kernel.php	3	4	method	Kernel::init	static function init()	public	1	0	Kernel	
+legacy/modules/Kernel.php	5	5	method	Kernel::version	static function version()	public	1	0	Kernel	
+legacy/modules/documents/CustomerRef.php	2	6	class	CustomerRef	class CustomerRef		0	0		
+legacy/modules/documents/CustomerRef.php	3	3	property	CustomerRef::$id	private $id	private	0	0	CustomerRef	
+legacy/modules/documents/CustomerRef.php	4	4	method	CustomerRef::__construct	function __construct($id)	public	0	0	CustomerRef	
+legacy/modules/documents/CustomerRef.php	5	5	method	CustomerRef::getObject	function getObject()	public	0	0	CustomerRef	{"ns":"","cls":"CustomerRef","a":{},"r":[["class","CustomerObject"]]}
+legacy/modules/documents/CustomerRef.php	7	9	class	CustomerObject	class CustomerObject		0	0		
+legacy/modules/documents/CustomerRef.php	8	8	method	CustomerObject::write	function write()	public	0	0	CustomerObject	
+legacy/modules/documents/OrderRef.php	2	6	class	OrderRef	class OrderRef		0	0		
+legacy/modules/documents/OrderRef.php	3	3	property	OrderRef::$id	private $id	private	0	0	OrderRef	
+legacy/modules/documents/OrderRef.php	4	4	method	OrderRef::__construct	function __construct($id)	public	0	0	OrderRef	
+legacy/modules/documents/OrderRef.php	5	5	method	OrderRef::getObject	function getObject()	public	0	0	OrderRef	{"ns":"","cls":"OrderRef","a":{},"r":[["class","OrderObject"]]}
+legacy/modules/documents/OrderRef.php	7	13	class	OrderObject	class OrderObject		0	0		
+legacy/modules/documents/OrderRef.php	8	8	property	OrderObject::$status	public $status	public	0	0	OrderObject	
+legacy/modules/documents/OrderRef.php	9	9	method	OrderObject::__construct	function __construct($id)	public	0	0	OrderObject	
+legacy/modules/documents/OrderRef.php	11	11	method	OrderObject::lines	function lines()	public	0	0	OrderObject	#array<\\OrderLine>
+legacy/modules/documents/OrderRef.php	12	12	method	OrderObject::write	function write()	public	0	0	OrderObject	
+legacy/modules/documents/OrderRef.php	14	16	class	OrderLine	class OrderLine		0	0		
+legacy/modules/documents/OrderRef.php	15	15	method	OrderLine::amount	function amount()	public	0	0	OrderLine	
+legacy/modules/functions.php	1	12	file	file:legacy/modules/functions.php	file legacy/modules/functions.php		0	0		
+legacy/modules/functions.php	4	4	function	global\\money	function money($amount)		0	0		{"ns":"","cls":null,"a":{},"r":[["func","number_format",[false,false]]]}
+legacy/modules/functions.php	7	7	function	global\\mb_str_pad	function mb_str_pad($s, $n)		0	0		{"ns":"","cls":null,"a":{},"r":[["func","str_pad",[false,false]]]}
+legacy/modules/functions.php	9	11	function	global\\log_event	function log_event($name, $payload)		0	0		
+legacy/modules/managers/BaseManager.php	2	8	class	BaseManager	abstract class BaseManager		0	1		
+legacy/modules/managers/BaseManager.php	3	3	property	BaseManager::$table	protected $table	protected	0	0	BaseManager	
+legacy/modules/managers/BaseManager.php	4	6	method	BaseManager::findById	function findById($id)	public	0	0	BaseManager	{"ns":"","cls":"BaseManager","a":{},"r":[["call",["call",["call",["class","Application"],"db",[]],"query",[false,false]],"first",[]]]}
+legacy/modules/managers/BaseManager.php	7	7	method	BaseManager::getRef	abstract function getRef($id)	public	0	1	BaseManager	
+legacy/modules/managers/CustomersManager.php	2	5	class	CustomersManager	class CustomersManager extends BaseManager		0	0		
+legacy/modules/managers/CustomersManager.php	3	3	property	CustomersManager::$table	protected $table = 'customers'	protected	0	0	CustomersManager	
+legacy/modules/managers/CustomersManager.php	4	4	method	CustomersManager::getRef	function getRef($id)	public	0	0	CustomersManager	{"ns":"","cls":"CustomersManager","a":{},"r":[["class","CustomerRef"]]}
+legacy/modules/managers/OrdersManager.php	2	23	class	OrdersManager	class OrdersManager extends BaseManager		0	0		
+legacy/modules/managers/OrdersManager.php	3	3	property	OrdersManager::$table	protected $table = 'orders'	protected	0	0	OrdersManager	
+legacy/modules/managers/OrdersManager.php	5	5	method	OrdersManager::getRef	function getRef($id)	public	0	0	OrdersManager	{"ns":"","cls":"OrdersManager","a":{},"r":[["class","OrderRef"]]}
+legacy/modules/managers/OrdersManager.php	7	14	method	OrdersManager::markPaid	function markPaid($id)	public	0	0	OrdersManager	
+legacy/modules/managers/OrdersManager.php	16	22	method	OrdersManager::totalOf	function totalOf($id)	public	0	0	OrdersManager	{"ns":"","cls":"OrdersManager","a":{},"r":[["func","money",[false]]]}
+legacy/pages/home.php	1	4	file	file:legacy/pages/home.php	file legacy/pages/home.php		0	0		
+legacy/static/OrderGrid.js	1	11	class	legacy/static/OrderGrid.js:Legacy.view.OrderGrid	Ext.define('Legacy.view.OrderGrid',		0	0		
+legacy/static/OrderGrid.js	1	18	file	file:legacy/static/OrderGrid.js			0	0		
+legacy/static/OrderGrid.js	4	7	method	legacy/static/OrderGrid.js:Legacy.view.OrderGrid::initComponent	initComponent: function ()		0	0	legacy/static/OrderGrid.js:Legacy.view.OrderGrid	
+legacy/static/OrderGrid.js	8	10	method	legacy/static/OrderGrid.js:Legacy.view.OrderGrid::refresh	refresh: function ()		0	0	legacy/static/OrderGrid.js:Legacy.view.OrderGrid	
+legacy/static/OrderGrid.js	12	18	class	legacy/static/OrderGrid.js:Legacy.view.OrderWindow	Ext.define('Legacy.view.OrderWindow',		0	0		
+legacy/static/OrderGrid.js	15	17	method	legacy/static/OrderGrid.js:Legacy.view.OrderWindow::open	open: function ()		0	0	legacy/static/OrderGrid.js:Legacy.view.OrderWindow	
+legacy/static/main.js	1	10	file	file:legacy/static/main.js			0	0		
+legacy/static/main.js	2	7	function	legacy/static/main.js:doAjax	function doAjax(params, callback)		0	0		
+legacy/static/main.js	8	10	function	legacy/static/main.js:showError	function showError(text)		0	0		
+legacy/templates/OrderForm.js	1	12	file	file:legacy/templates/OrderForm.js			0	0		
+legacy/templates/OrderForm.js	2	6	function	legacy/templates/OrderForm.js:save	function save(id)		0	0		
+legacy/templates/OrderForm.js	7	9	function	legacy/templates/OrderForm.js:total	function total(id)		0	0		
+# edges (193)
+api/app/Events/PostPublished.php	9	USES_TRAIT	App\\Events\\PostPublished	Illuminate\\Foundation\\Events\\Dispatchable	1		use Dispatchable
+api/app/Http/Controllers/HealthController.php	4	EXTENDS	App\\Http\\Controllers\\HealthController	App\\Http\\Controllers\\Controller	0		extends Controller
+api/app/Http/Controllers/HealthController.php	8	CALLS	App\\Http\\Controllers\\HealthController::__invoke	Illuminate\\Support\\Carbon::addDay	0		now()->addDay()
+api/app/Http/Controllers/HealthController.php	8	CALLS	App\\Http\\Controllers\\HealthController::__invoke	global\\now	0		now()
+api/app/Http/Controllers/PostController.php	8	EXTENDS	App\\Http\\Controllers\\PostController	App\\Http\\Controllers\\Controller	0		extends Controller
+api/app/Http/Controllers/PostController.php	12	CALLS	App\\Http\\Controllers\\PostController::index	App\\Models\\Post::scopePublished	0		Post::query()->published()
+api/app/Http/Controllers/PostController.php	12	CALLS	App\\Http\\Controllers\\PostController::index	Illuminate\\Database\\Eloquent\\Builder::get	0		Post::query()->published()->get()
+api/app/Http/Controllers/PostController.php	12	CALLS	App\\Http\\Controllers\\PostController::index	Illuminate\\Database\\Eloquent\\Model::query	0		Post::query()
+api/app/Http/Controllers/PostController.php	13	CALLS	App\\Http\\Controllers\\PostController::index	Illuminate\\Http\\Request::user	0		$request->user()
+api/app/Http/Controllers/PostController.php	13	CALLS	App\\Http\\Controllers\\PostController::index	global\\view	1		view('posts.index', ['posts' => $posts, 'user' => $request->user()])
+api/app/Http/Controllers/PostController.php	13	INCLUDES	App\\Http\\Controllers\\PostController::index	file:api/resources/views/posts/index.blade.php	0		view('posts.index', ['posts' => $posts, 'user' => $request->user()])
+api/app/Http/Controllers/PostController.php	18	CALLS	App\\Http\\Controllers\\PostController::show	Illuminate\\Database\\Eloquent\\Builder::find	0		Post::query()->find($id)
+api/app/Http/Controllers/PostController.php	18	CALLS	App\\Http\\Controllers\\PostController::show	Illuminate\\Database\\Eloquent\\Model::query	0		Post::query()
+api/app/Http/Controllers/PostController.php	23	CALLS	App\\Http\\Controllers\\PostController::publish	Illuminate\\Database\\Eloquent\\Builder::find	0		Post::query()->find($id)
+api/app/Http/Controllers/PostController.php	23	CALLS	App\\Http\\Controllers\\PostController::publish	Illuminate\\Database\\Eloquent\\Model::query	0		Post::query()
+api/app/Http/Controllers/PostController.php	24	CALLS	App\\Http\\Controllers\\PostController::publish	App\\Http\\Controllers\\PostController::authorize	1		$this->authorize('publish', $post)
+api/app/Http/Controllers/PostController.php	24	CALLS	App\\Http\\Controllers\\PostController::publish	App\\Policies\\PostPolicy::publish	0		$this->authorize('publish', $post)
+api/app/Http/Controllers/PostController.php	25	CALLS	App\\Http\\Controllers\\PostController::publish	App\\Contracts\\Publisher::publish	0		$publisher->publish($post)
+api/app/Http/Controllers/PostController.php	26	CALLS	App\\Http\\Controllers\\PostController::publish	Illuminate\\Routing\\Redirector::route	1		redirect()->route('posts.index')
+api/app/Http/Controllers/PostController.php	26	CALLS	App\\Http\\Controllers\\PostController::publish	global\\redirect	0		redirect()
+api/app/Http/Controllers/PostController.php	26	ROUTE	App\\Http\\Controllers\\PostController::publish	route:GET /posts	0		redirect()->route('posts.index')
+api/app/Jobs/IndexPost.php	9	USES_TRAIT	App\\Jobs\\IndexPost	Illuminate\\Foundation\\Bus\\Dispatchable	1		use Dispatchable
+api/app/Jobs/IndexPost.php	15	CALLS	App\\Jobs\\IndexPost::handle	App\\Services\\SearchClient::index	0		$search->index($this->postId, '')
+api/app/Listeners/NotifyFollowers.php	10	CALLS	App\\Listeners\\NotifyFollowers::handle	App\\Models\\Post::author	0		$event->post->author
+api/app/Listeners/NotifyFollowers.php	10	CALLS	App\\Listeners\\NotifyFollowers::handle	App\\Models\\User::followers	0		$event->post->author->followers
+api/app/Listeners/NotifyFollowers.php	11	CALLS	App\\Listeners\\NotifyFollowers::handle	Illuminate\\Database\\Eloquent\\Model::save	0		$follower->save()
+api/app/Models/Post.php	7	EXTENDS	App\\Models\\Post	Illuminate\\Database\\Eloquent\\Model	0		extends Model
+api/app/Models/Post.php	9	USES_TRAIT	App\\Models\\Post	Illuminate\\Database\\Eloquent\\SoftDeletes	0		use SoftDeletes
+api/app/Models/Post.php	15	CALLS	App\\Models\\Post::author	Illuminate\\Database\\Eloquent\\Model::belongsTo	0		$this->belongsTo(User::class)
+api/app/Models/Post.php	20	CALLS	App\\Models\\Post::scopePublished	Illuminate\\Database\\Eloquent\\Builder::where	0		$query->where('published', true)
+api/app/Models/Post.php	30	CALLS	App\\Models\\Post::publish	global\\now	0		now()
+api/app/Models/Post.php	31	CALLS	App\\Models\\Post::publish	Illuminate\\Database\\Eloquent\\Model::save	0		$this->save()
+api/app/Models/User.php	6	EXTENDS	App\\Models\\User	Illuminate\\Database\\Eloquent\\Model	0		extends Model
+api/app/Models/User.php	12	CALLS	App\\Models\\User::posts	Illuminate\\Database\\Eloquent\\Model::hasMany	0		$this->hasMany(Post::class)
+api/app/Models/User.php	17	CALLS	App\\Models\\User::followers	Illuminate\\Database\\Eloquent\\Model::hasMany	0		$this->hasMany(User::class)
+api/app/Policies/PostPolicy.php	11	CALLS	App\\Policies\\PostPolicy::publish	App\\Models\\Post::author	0		$post->author
+api/app/Providers/AppServiceProvider.php	8	EXTENDS	App\\Providers\\AppServiceProvider	Illuminate\\Support\\ServiceProvider	0		extends ServiceProvider
+api/app/Providers/AppServiceProvider.php	12	CALLS	App\\Providers\\AppServiceProvider::register	Illuminate\\Container\\Container::singleton	0		$this->app->singleton(Publisher::class, PostService::class)
+api/app/Providers/AuthServiceProvider.php	8	EXTENDS	App\\Providers\\AuthServiceProvider	Illuminate\\Support\\ServiceProvider	0		extends ServiceProvider
+api/app/Providers/EventServiceProvider.php	8	EXTENDS	App\\Providers\\EventServiceProvider	Illuminate\\Support\\ServiceProvider	0		extends ServiceProvider
+api/app/Services/PostService.php	10	IMPLEMENTS	App\\Services\\PostService	App\\Contracts\\Publisher	0		implements Publisher
+api/app/Services/PostService.php	16	CALLS	App\\Services\\PostService::publish	App\\Models\\Post::publish	0		$post->publish()
+api/app/Services/PostService.php	17	CALLS	App\\Services\\PostService::publish	App\\Events\\PostPublished::dispatch	1		PostPublished::dispatch($post)
+api/app/Services/PostService.php	17	CALLS	App\\Services\\PostService::publish	App\\Listeners\\NotifyFollowers::handle	0		PostPublished::dispatch($post)
+api/app/Services/PostService.php	18	CALLS	App\\Services\\PostService::publish	App\\Jobs\\IndexPost::dispatch	1		IndexPost::dispatch($post->id)
+api/app/Services/PostService.php	18	CALLS	App\\Services\\PostService::publish	App\\Jobs\\IndexPost::handle	0		IndexPost::dispatch($post->id)
+api/app/Services/PostService.php	19	CALLS	App\\Services\\PostService::publish	App\\Models\\Post::getExcerptAttribute	0		$post->excerpt
+api/app/Services/PostService.php	19	CALLS	App\\Services\\PostService::publish	App\\Services\\SearchClient::index	0		$this->search->index($post->id, $post->excerpt)
+api/app/Services/PostService.php	25	CALLS	App\\Services\\PostService::latestFor	App\\Models\\Post::scopePublished	0		$user->posts()->published()
+api/app/Services/PostService.php	25	CALLS	App\\Services\\PostService::latestFor	App\\Models\\User::posts	0		$user->posts()
+api/app/Services/PostService.php	25	CALLS	App\\Services\\PostService::latestFor	Illuminate\\Database\\Eloquent\\Builder::get	0		$user->posts()->published()->get()
+api/app/Services/PostService.php	31	CALLS	App\\Services\\PostService::countFor	App\\Services\\PostService::latestFor	0		$this->latestFor($user)
+api/app/Services/PostService.php	32	CALLS	App\\Services\\PostService::countFor	App\\Models\\Post::author	0		$post->author
+api/app/Services/PostService.php	32	CALLS	App\\Services\\PostService::countFor	App\\Models\\User::followers	0		$post->author->followers
+api/app/Services/PostService.php	32	DYNAMIC_UNRESOLVED	App\\Services\\PostService::countFor		0	count	$post->author->followers->count()
+api/resources/views/posts/index.blade.php	1	INCLUDES	file:api/resources/views/posts/index.blade.php	file:api/resources/views/layouts/app.blade.php	0		@extends('layouts.app')
+api/resources/views/posts/index.blade.php	7	CALLS	file:api/resources/views/posts/index.blade.php	App\\Models\\Post::getExcerptAttribute	0		$post->excerpt
+api/resources/views/posts/index.blade.php	7	CALLS	file:api/resources/views/posts/index.blade.php	global\\route	1		route('posts.publish', $post->id)
+api/resources/views/posts/index.blade.php	7	ROUTE	file:api/resources/views/posts/index.blade.php	route:POST /posts/{id}/publish	0		route('posts.publish', $post->id)
+api/resources/views/posts/index.blade.php	8	CALLS	file:api/resources/views/posts/index.blade.php	App\\Policies\\PostPolicy::publish	0		@can('publish', $post)
+api/resources/views/posts/index.blade.php	9	CALLS	file:api/resources/views/posts/index.blade.php	App\\Models\\Post::author	0		$post->author
+api/routes/api.php	6	CALLS	file:api/routes/api.php	Illuminate\\Support\\Facades\\Route::get	1		Route::get('/posts/{id}', [PostController::class, 'show'])
+api/routes/api.php	6	ROUTE	route:GET /posts/{id}	App\\Http\\Controllers\\PostController::show	0		Route::get('/posts/{id}', [PostController::class, 'show'])
+api/routes/api.php	7	CALLS	file:api/routes/api.php	Illuminate\\Support\\Facades\\Route::get	1		Route::get('/health', HealthController::class)
+api/routes/api.php	7	ROUTE	route:GET /health	App\\Http\\Controllers\\HealthController::__invoke	0		Route::get('/health', HealthController::class)
+api/routes/web.php	5	CALLS	file:api/routes/web.php	Illuminate\\Support\\Facades\\Route::get	1		Route::get('/posts', [PostController::class, 'index'])
+api/routes/web.php	5	DYNAMIC_UNRESOLVED	file:api/routes/web.php		0	name	Route::get('/posts', [PostController::class, 'index'])->name('posts.index')
+api/routes/web.php	5	ROUTE	route:GET /posts	App\\Http\\Controllers\\PostController::index	0		Route::get('/posts', [PostController::class, 'index'])->name('posts.index')
+api/routes/web.php	6	CALLS	file:api/routes/web.php	Illuminate\\Support\\Facades\\Route::post	1		Route::post('/posts/{id}/publish', [PostController::class, 'publish'])
+api/routes/web.php	6	DYNAMIC_UNRESOLVED	file:api/routes/web.php		0	name	Route::post('/posts/{id}/publish', [PostController::class, 'publish'])->name('posts.publish')
+api/routes/web.php	6	ROUTE	route:POST /posts/{id}/publish	App\\Http\\Controllers\\PostController::publish	0		Route::post('/posts/{id}/publish', [PostController::class, 'publish'])->name('posts.publish')
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	40	EXTENDS	Illuminate\\Database\\Eloquent\\Collection	Illuminate\\Support\\Collection	0		extends \\Illuminate\\Support\\Collection
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	55	EXTENDS	Illuminate\\Database\\Eloquent\\Relations\\HasMany	Illuminate\\Database\\Eloquent\\Relations\\Relation	0		extends Relation
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	56	EXTENDS	Illuminate\\Database\\Eloquent\\Relations\\BelongsTo	Illuminate\\Database\\Eloquent\\Relations\\Relation	0		extends Relation
+api/vendor/laravel/framework/src/Illuminate/Database/eloquent.php	58	EXTENDS	Illuminate\\Database\\Query\\JoinClause	Illuminate\\Database\\Query\\Builder	0		extends Builder
+api/vendor/laravel/framework/src/Illuminate/auth.php	3	EXTENDS	Illuminate\\Contracts\\Auth\\StatefulGuard	Illuminate\\Contracts\\Auth\\Guard	0		extends Guard
+api/vendor/laravel/framework/src/Illuminate/auth.php	12	EXTENDS	Illuminate\\Support\\Facades\\Auth	Illuminate\\Support\\Facades\\Facade	0		extends Facade
+api/vendor/laravel/framework/src/Illuminate/framework.php	10	EXTENDS	Illuminate\\Foundation\\Application	Illuminate\\Container\\Container	0		extends Container
+api/vendor/laravel/framework/src/Illuminate/framework.php	19	CALLS	Illuminate\\Foundation\\Application::registerCoreContainerAliases	Illuminate\\Foundation\\Application::alias	1		$this->alias($key, $alias)
+api/vendor/laravel/framework/src/Illuminate/framework.php	30	IMPLEMENTS	Illuminate\\Auth\\AuthManager	Illuminate\\Contracts\\Auth\\Factory	0		implements \\Illuminate\\Contracts\\Auth\\Factory
+api/vendor/laravel/framework/src/Illuminate/framework.php	37	CALLS	Illuminate\\Support\\Facades\\Facade::defaultAliases	global\\collect	1		collect(['App' => App::class, 'Cache' => \\Lx\\CacheFacade::class])
+api/vendor/laravel/framework/src/Illuminate/framework.php	40	EXTENDS	Illuminate\\Support\\Facades\\App	Illuminate\\Support\\Facades\\Facade	0		extends Facade
+frontend/components/PostCard.vue	2	INCLUDES	file:frontend/components/PostCard.vue	file:frontend/lib/format.ts	0		import { formatDate } from '@lib/format'
+frontend/components/PostCard.vue	4	CALLS	file:frontend/components/PostCard.vue	npm:vue:defineProps	1		defineProps<{ id: number; title: string; date: string }>()
+frontend/components/PostCard.vue	5	CALLS	file:frontend/components/PostCard.vue	frontend/stores/posts.ts:usePostsStore	0		usePostsStore()
+frontend/components/PostCard.vue	8	CALLS	frontend/components/PostCard.vue:onPublish	frontend/composables/useApi.ts:useApi	0		useApi()
+frontend/components/PostCard.vue	8	CALLS	frontend/components/PostCard.vue:onPublish	frontend/composables/useApi.ts:useApi::publish	0		useApi().publish(props.id)
+frontend/components/PostCard.vue	15	CALLS	file:frontend/components/PostCard.vue	frontend/lib/format.ts:formatDate	0		formatDate(date)
+frontend/components/PostCard.vue	16	CALLS	file:frontend/components/PostCard.vue	frontend/stores/posts.ts:usePostsStore::summary	0		store.summary(id)
+frontend/components/PostCard.vue	17	CALLS	file:frontend/components/PostCard.vue	frontend/components/PostCard.vue:onPublish	0		onPublish
+frontend/composables/useApi.ts	2	CALLS	frontend/composables/useApi.ts:useApi	npm:nuxt:useRuntimeConfig	1		useRuntimeConfig()
+frontend/composables/useApi.ts	5	CALLS	frontend/composables/useApi.ts:useApi::getPost	npm:nuxt:$fetch	1		$fetch(`/api/posts/${id}`, { baseURL: config.public.apiBase })
+frontend/composables/useApi.ts	9	CALLS	frontend/composables/useApi.ts:useApi::health	npm:nuxt:$fetch	1		$fetch('/api/health')
+frontend/composables/useApi.ts	13	CALLS	frontend/composables/useApi.ts:useApi::publish	npm:nuxt:$fetch	1		$fetch(`/posts/${id}/publish`, { method: 'POST' })
+frontend/composables/useApi.ts	13	ROUTE	frontend/composables/useApi.ts:useApi::publish	route:POST /posts/{id}/publish	0		$fetch(`/posts/${id}/publish`, { method: 'POST' })
+frontend/lib/format.ts	2	CALLS	frontend/lib/format.ts:formatDate	js:Date	1		new Date(value)
+frontend/lib/format.ts	2	DYNAMIC_UNRESOLVED	frontend/lib/format.ts:formatDate		0	tolocaledatestring	new Date(value).toLocaleDateString()
+frontend/lib/format.ts	6	DYNAMIC_UNRESOLVED	frontend/lib/format.ts:excerpt		0	slice	text.slice(0, size)
+frontend/nuxt.config.ts	1	CALLS	frontend/nuxt.config.ts:default	npm:nuxt:defineNuxtConfig	1		defineNuxtConfig({ modules: ['@pinia/nuxt'], runtimeConfig: { public: { apiBase: '/api' } }, })
+frontend/pages/index.vue	1	ROUTE	route:PAGE /	file:frontend/pages/index.vue	0		PAGE /
+frontend/pages/index.vue	2	CALLS	file:frontend/pages/index.vue	frontend/composables/useApi.ts:useApi	0		useApi()
+frontend/pages/index.vue	3	CALLS	file:frontend/pages/index.vue	frontend/composables/useApi.ts:useApi::health	0		health()
+frontend/pages/index.vue	9	INCLUDES	file:frontend/pages/index.vue	file:frontend/components/PostCard.vue	0		<PostCard>
+frontend/pages/posts/[id].vue	1	ROUTE	route:PAGE /posts/{id}	file:frontend/pages/posts/[id].vue	0		PAGE /posts/{id}
+frontend/pages/posts/[id].vue	2	CALLS	file:frontend/pages/posts/[id].vue	npm:nuxt:useRoute	1		useRoute()
+frontend/pages/posts/[id].vue	3	CALLS	file:frontend/pages/posts/[id].vue	frontend/stores/posts.ts:usePostsStore	0		usePostsStore()
+frontend/pages/posts/[id].vue	4	CALLS	file:frontend/pages/posts/[id].vue	frontend/stores/posts.ts:usePostsStore::load	0		store.load(Number(route.params.id))
+frontend/pages/posts/[id].vue	4	CALLS	file:frontend/pages/posts/[id].vue	js:Number	1		Number(route.params.id)
+frontend/pages/posts/[id].vue	8	CALLS	file:frontend/pages/posts/[id].vue	js:Number	1		Number(route.params.id)
+frontend/pages/posts/[id].vue	8	INCLUDES	file:frontend/pages/posts/[id].vue	file:frontend/components/PostCard.vue	0		<PostCard>
+frontend/server/api/ping.get.ts	1	CALLS	frontend/server/api/ping.get.ts:default	npm:h3:defineEventHandler	1		defineEventHandler(() => { return { pong: true } })
+frontend/server/api/ping.get.ts	1	ROUTE	route:GET /api/ping	file:frontend/server/api/ping.get.ts	0		GET /api/ping
+frontend/server/api/time.get.ts	1	CALLS	frontend/server/api/time.get.ts:default	frontend/server/utils/clock.ts:nowIso	0		nowIso()
+frontend/server/api/time.get.ts	1	CALLS	frontend/server/api/time.get.ts:default	npm:h3:defineEventHandler	1		defineEventHandler(() => ({ now: nowIso() }))
+frontend/server/api/time.get.ts	1	ROUTE	route:GET /api/time	file:frontend/server/api/time.get.ts	0		GET /api/time
+frontend/server/utils/clock.ts	2	CALLS	frontend/server/utils/clock.ts:nowIso	js:Date	1		new Date()
+frontend/server/utils/clock.ts	2	DYNAMIC_UNRESOLVED	frontend/server/utils/clock.ts:nowIso		0	toisostring	new Date().toISOString()
+frontend/stores/posts.ts	1	INCLUDES	file:frontend/stores/posts.ts	npm:pinia	1		import { defineStore } from 'pinia'
+frontend/stores/posts.ts	2	INCLUDES	file:frontend/stores/posts.ts	file:frontend/lib/format.ts	0		import { excerpt } from '@lib/format'
+frontend/stores/posts.ts	4	CALLS	frontend/stores/posts.ts:usePostsStore	npm:pinia:defineStore	1		defineStore('posts', { state: () => ({ items: [] as Array<{ id: number; body: string }> }), actions: { async load(id: number) { const { getPost } = useApi() const post = await getPost(id) this.items.push(post) }, summary(id: number) { const post = this.items.f
+frontend/stores/posts.ts	8	CALLS	frontend/stores/posts.ts:usePostsStore::load	frontend/composables/useApi.ts:useApi	0		useApi()
+frontend/stores/posts.ts	9	CALLS	frontend/stores/posts.ts:usePostsStore::load	frontend/composables/useApi.ts:useApi::getPost	0		getPost(id)
+frontend/stores/posts.ts	10	DYNAMIC_UNRESOLVED	frontend/stores/posts.ts:usePostsStore::load		0	push	this.items.push(post)
+frontend/stores/posts.ts	13	DYNAMIC_UNRESOLVED	frontend/stores/posts.ts:usePostsStore::summary		0	find	this.items.find((p) => p.id === id)
+frontend/stores/posts.ts	14	CALLS	frontend/stores/posts.ts:usePostsStore::summary	frontend/lib/format.ts:excerpt	0		excerpt(post.body)
+legacy/.ide_stubs.php	3	EXTENDS	OrdersManager	BaseManager	0		extends BaseManager
+legacy/forms/FormRegistry.php	5	DYNAMIC_UNRESOLVED	FormRegistry::create		0		new $class()
+legacy/forms/FormRegistry.php	14	CALLS	ExtJSForm::getTemplate	Template::__construct	0		new Template($name)
+legacy/forms/FormRegistry.php	18	DYNAMIC_UNRESOLVED	ExtJSForm::handleRequest		0		$this->$h($data)
+legacy/forms/OrderForm.php	2	EXTENDS	OrderForm	ExtJSForm	0		extends ExtJSForm
+legacy/forms/OrderForm.php	4	CALLS	OrderForm::onSave	OrdersManager::__construct	1		new OrdersManager()
+legacy/forms/OrderForm.php	5	CALLS	OrderForm::onSave	OrdersManager::markPaid	0		$manager->markPaid($data['id'])
+legacy/forms/OrderForm.php	9	CALLS	OrderForm::onTotal	OrdersManager::__construct	1		new OrdersManager()
+legacy/forms/OrderForm.php	10	CALLS	OrderForm::onTotal	OrdersManager::totalOf	0		$manager->totalOf($data['id'])
+legacy/index.php	3	INCLUDES	file:legacy/index.php	libraries/Application.php	1		require_once 'libraries/Application.php'
+legacy/index.php	4	INCLUDES	file:legacy/index.php	libraries/Db.php	1		require_once 'libraries/Db.php'
+legacy/index.php	5	INCLUDES	file:legacy/index.php	modules/functions.php	1		include 'modules/functions.php'
+legacy/index.php	7	INCLUDES	file:legacy/index.php	.php	1		include 'pages/' . $page . '.php'
+legacy/index.php	8	CALLS	file:legacy/index.php	Application::init	0		Application::init()
+legacy/libraries/Application.php	7	CALLS	Application::init	Db::__construct	0		new Db(Config::DSN)
+legacy/libraries/Application.php	8	CALLS	Application::init	Kernel::init	0		Kernel::init()
+legacy/libraries/Application.php	9	CALLS	Application::init	FormRegistry::create	0		FormRegistry::create($_POST['form'])
+legacy/libraries/Application.php	10	DYNAMIC_UNRESOLVED	Application::init		0	handlerequest	$form->handleRequest($_POST['event'], $_POST)
+legacy/libraries/Db.php	5	CALLS	Db::query	DbResult::__construct	0		new DbResult(array())
+legacy/modules/documents/CustomerRef.php	5	CALLS	CustomerRef::getObject	CustomerObject::__construct	1		new CustomerObject()
+legacy/modules/documents/OrderRef.php	5	CALLS	OrderRef::getObject	OrderObject::__construct	0		new OrderObject($this->id)
+legacy/modules/documents/OrderRef.php	12	CALLS	OrderObject::write	global\\log_event	0		log_event('order.write', array())
+legacy/modules/functions.php	10	CALLS	global\\log_event	Application::db	0		Application::db()
+legacy/modules/functions.php	10	CALLS	global\\log_event	Db::query	0		Application::db()->query('INSERT INTO log VALUES (?, ?)', array($name, json_encode($payload)))
+legacy/modules/managers/BaseManager.php	5	CALLS	BaseManager::findById	Application::db	0		Application::db()
+legacy/modules/managers/BaseManager.php	5	CALLS	BaseManager::findById	Db::query	0		Application::db()->query("SELECT * FROM {$this->table} WHERE id = ?", array($id))
+legacy/modules/managers/BaseManager.php	5	CALLS	BaseManager::findById	DbResult::first	0		Application::db()->query("SELECT * FROM {$this->table} WHERE id = ?", array($id))->first()
+legacy/modules/managers/CustomersManager.php	2	EXTENDS	CustomersManager	BaseManager	0		extends BaseManager
+legacy/modules/managers/CustomersManager.php	4	CALLS	CustomersManager::getRef	CustomerRef::__construct	0		new CustomerRef($id)
+legacy/modules/managers/OrdersManager.php	2	EXTENDS	OrdersManager	BaseManager	0		extends BaseManager
+legacy/modules/managers/OrdersManager.php	5	CALLS	OrdersManager::getRef	OrderRef::__construct	0		new OrderRef($id)
+legacy/modules/managers/OrdersManager.php	8	CALLS	OrdersManager::markPaid	OrderRef::getObject	0		$this->getRef($id)->getObject()
+legacy/modules/managers/OrdersManager.php	8	CALLS	OrdersManager::markPaid	OrdersManager::getRef	0		$this->getRef($id)
+legacy/modules/managers/OrdersManager.php	10	CALLS	OrdersManager::markPaid	OrderObject::write	0		$order->write()
+legacy/modules/managers/OrdersManager.php	11	CALLS	OrdersManager::markPaid	global\\log_event	0		log_event('order.paid', array('id' => $id))
+legacy/modules/managers/OrdersManager.php	13	DYNAMIC_UNRESOLVED	OrdersManager::markPaid		0		$this->$handler($order)
+legacy/modules/managers/OrdersManager.php	18	CALLS	OrdersManager::totalOf	OrderObject::lines	0		$this->getRef($id)->getObject()->lines()
+legacy/modules/managers/OrdersManager.php	18	CALLS	OrdersManager::totalOf	OrderRef::getObject	0		$this->getRef($id)->getObject()
+legacy/modules/managers/OrdersManager.php	18	CALLS	OrdersManager::totalOf	OrdersManager::getRef	0		$this->getRef($id)
+legacy/modules/managers/OrdersManager.php	19	CALLS	OrdersManager::totalOf	OrderLine::amount	0		$line->amount()
+legacy/modules/managers/OrdersManager.php	21	CALLS	OrdersManager::totalOf	global\\money	0		money($sum)
+legacy/pages/home.php	2	CALLS	file:legacy/pages/home.php	Kernel::version	0		Kernel::version()
+legacy/static/OrderGrid.js	1	CALLS	file:legacy/static/OrderGrid.js	js:Ext::define	1		Ext.define('Legacy.view.OrderGrid', { extend: 'Ext.grid.Panel', alias: 'widget.ordergrid', initComponent: function () { this.callParent(arguments); this.refresh(); }, refresh: function () { this.getStore().load(); } })
+legacy/static/OrderGrid.js	2	EXTENDS	legacy/static/OrderGrid.js:Legacy.view.OrderGrid	js:Ext.grid.Panel	1		extend: 'Ext.grid.Panel'
+legacy/static/OrderGrid.js	5	CALLS	legacy/static/OrderGrid.js:Legacy.view.OrderGrid::initComponent	js:Ext.grid.Panel::initComponent	1		this.callParent(arguments)
+legacy/static/OrderGrid.js	6	CALLS	legacy/static/OrderGrid.js:Legacy.view.OrderGrid::initComponent	legacy/static/OrderGrid.js:Legacy.view.OrderGrid::refresh	0		this.refresh()
+legacy/static/OrderGrid.js	9	CALLS	legacy/static/OrderGrid.js:Legacy.view.OrderGrid::refresh	js:Ext.grid.Panel::getStore	1		this.getStore()
+legacy/static/OrderGrid.js	9	DYNAMIC_UNRESOLVED	legacy/static/OrderGrid.js:Legacy.view.OrderGrid::refresh		0	load	this.getStore().load()
+legacy/static/OrderGrid.js	12	CALLS	file:legacy/static/OrderGrid.js	js:Ext::define	1		Ext.define('Legacy.view.OrderWindow', { extend: 'Ext.window.Window', items: [{ xtype: 'ordergrid' }], open: function () { Ext.create('Legacy.view.OrderGrid').refresh(); } })
+legacy/static/OrderGrid.js	13	EXTENDS	legacy/static/OrderGrid.js:Legacy.view.OrderWindow	js:Ext.window.Window	1		extend: 'Ext.window.Window'
+legacy/static/OrderGrid.js	14	INCLUDES	legacy/static/OrderGrid.js:Legacy.view.OrderWindow	legacy/static/OrderGrid.js:Legacy.view.OrderGrid	0		xtype: 'ordergrid'
+legacy/static/OrderGrid.js	16	CALLS	legacy/static/OrderGrid.js:Legacy.view.OrderWindow::open	legacy/static/OrderGrid.js:Legacy.view.OrderGrid	0		Ext.create('Legacy.view.OrderGrid')
+legacy/static/OrderGrid.js	16	DYNAMIC_UNRESOLVED	legacy/static/OrderGrid.js:Legacy.view.OrderWindow::open		0	refresh	Ext.create('Legacy.view.OrderGrid').refresh()
+legacy/static/main.js	3	DYNAMIC_UNRESOLVED	legacy/static/main.js:doAjax		0		new XMLHttpRequest()
+legacy/static/main.js	4	DYNAMIC_UNRESOLVED	legacy/static/main.js:doAjax		0	open	xhr.open('POST', '/index.php')
+legacy/static/main.js	5	CALLS	legacy/static/main.js:doAjax	js:JSON::parse	1		JSON.parse(xhr.responseText)
+legacy/static/main.js	5	DYNAMIC_UNRESOLVED	legacy/static/main.js:doAjax		0		callback(JSON.parse(xhr.responseText))
+legacy/static/main.js	6	CALLS	legacy/static/main.js:doAjax	js:JSON::stringify	1		JSON.stringify(params)
+legacy/static/main.js	6	DYNAMIC_UNRESOLVED	legacy/static/main.js:doAjax		0	send	xhr.send(JSON.stringify(params))
+legacy/static/main.js	9	CALLS	legacy/static/main.js:showError	js:alert	1		alert(text)
+legacy/templates/OrderForm.js	1	DYNAMIC_UNRESOLVED	file:legacy/templates/OrderForm.js		0		(function () { function save(id) { doAjax({ source: 'form', form: 'Order', event: 'Save', id: id }, function (r) { if (!r.ok) showError('Not saved'); }); } function total(id) { doAjax({ source: 'form', form: 'Order', event: 'Total', id: id }, function () {}); } window.ord
+legacy/templates/OrderForm.js	3	CALLS	legacy/templates/OrderForm.js:save	ExtJSForm::handleRequest	0		doAjax({ source: 'form', form: 'Order', event: 'Save', id: id }, function (r) { if (!r.ok) showError('Not saved'); })
+legacy/templates/OrderForm.js	3	CALLS	legacy/templates/OrderForm.js:save	OrderForm::onSave	0		doAjax({ source: 'form', form: 'Order', event: 'Save', id: id }, function (r) { if (!r.ok) showError('Not saved'); })
+legacy/templates/OrderForm.js	3	CALLS	legacy/templates/OrderForm.js:save	legacy/static/main.js:doAjax	0		doAjax({ source: 'form', form: 'Order', event: 'Save', id: id }, function (r) { if (!r.ok) showError('Not saved'); })
+legacy/templates/OrderForm.js	4	CALLS	legacy/templates/OrderForm.js:save	legacy/static/main.js:showError	0		showError('Not saved')
+legacy/templates/OrderForm.js	8	CALLS	legacy/templates/OrderForm.js:total	ExtJSForm::handleRequest	0		doAjax({ source: 'form', form: 'Order', event: 'Total', id: id }, function () {})
+legacy/templates/OrderForm.js	8	CALLS	legacy/templates/OrderForm.js:total	OrderForm::onTotal	0		doAjax({ source: 'form', form: 'Order', event: 'Total', id: id }, function () {})
+legacy/templates/OrderForm.js	8	CALLS	legacy/templates/OrderForm.js:total	legacy/static/main.js:doAjax	0		doAjax({ source: 'form', form: 'Order', event: 'Total', id: id }, function () {})
+# bindings (28)
+api/app/Http/Controllers/PostController.php	13	view_data	["posts.index"]	{"vars":[["$posts",["call",["call",["call",["class","Post"],"query",[]],"published",[]],"get",[]]],["$user",["call",["class","Request"],"user",[],""]]],"opaque":false,"inherit":false,"cls":"App\\\\Http\\\\Controllers\\\\PostController","ns":"App\\\\Http\\\\Controllers","aliases":{"Publisher":"App\\\\Contracts\\\\Publisher","Post":"App\\\\Models\\\\Post","Request":"Illuminate\\\\Http\\\\Request"}}
+api/app/Listeners/NotifyFollowers.php	8	listen_found	App\\Events\\PostPublished	App\\Listeners\\NotifyFollowers::handle
+api/app/Models/Post.php	11	cast	App\\Models\\Post::published_at	Illuminate\\Support\\Carbon
+api/app/Models/User.php	8	cast	App\\Models\\User::last_seen_at	Illuminate\\Support\\Carbon
+api/app/Providers/AppServiceProvider.php	12	class	App\\Contracts\\Publisher	App\\Services\\PostService
+api/app/Providers/AuthServiceProvider.php	11	policy	App\\Models\\Post	App\\Policies\\PostPolicy
+api/app/Providers/EventServiceProvider.php	11	listen	App\\Events\\PostPublished	App\\Listeners\\NotifyFollowers::handle
+api/resources/views/posts/index.blade.php	1	view_data	["layouts.app"]	{"vars":[],"opaque":false,"inherit":true,"cls":null,"ns":"","aliases":{}}
+api/vendor/laravel/framework/src/Illuminate/framework.php	14	class	Illuminate\\Contracts\\Foundation\\Application	Illuminate\\Foundation\\Application
+api/vendor/laravel/framework/src/Illuminate/framework.php	14	key	app	Illuminate\\Foundation\\Application
+api/vendor/laravel/framework/src/Illuminate/framework.php	15	class	Psr\\Log\\LoggerInterface	Lx\\LogManager
+api/vendor/laravel/framework/src/Illuminate/framework.php	15	key	log	Lx\\LogManager
+api/vendor/laravel/framework/src/Illuminate/framework.php	16	key	events	Lx\\Dispatcher
+api/vendor/laravel/framework/src/Illuminate/framework.php	17	class	Illuminate\\Contracts\\Auth\\Factory	Illuminate\\Auth\\AuthManager
+api/vendor/laravel/framework/src/Illuminate/framework.php	17	key	auth	Illuminate\\Auth\\AuthManager
+api/vendor/laravel/framework/src/Illuminate/framework.php	37	alias	App	Illuminate\\Support\\Facades\\App
+api/vendor/laravel/framework/src/Illuminate/framework.php	37	alias	Cache	Lx\\CacheFacade
+frontend/components/PostCard.vue	1	nuxt_import	nuxt:frontend|component|PostCard	frontend/components/PostCard.vue|default
+frontend/composables/useApi.ts	1	nuxt_import	nuxt:frontend|app|useApi	frontend/composables/useApi.ts|useApi
+frontend/server/utils/clock.ts	1	nuxt_import	nuxt:frontend|server|nowIso	frontend/server/utils/clock.ts|nowIso
+frontend/stores/posts.ts	4	nuxt_import	nuxt:frontend|app|usePostsStore	frontend/stores/posts.ts|usePostsStore
+legacy/forms/FormRegistry.php	12	form_template	ExtJSForm	{"inherit": false, "names": [], "self": true}
+legacy/forms/FormRegistry.php	16	event_method	ExtJSForm	on
+legacy/static/OrderGrid.js	1	ext_alias	widget.ordergrid	legacy/static/OrderGrid.js:Legacy.view.OrderGrid
+legacy/static/OrderGrid.js	1	ext_class	Legacy.view.OrderGrid	legacy/static/OrderGrid.js:Legacy.view.OrderGrid
+legacy/static/OrderGrid.js	12	ext_class	Legacy.view.OrderWindow	legacy/static/OrderGrid.js:Legacy.view.OrderWindow
+legacy/static/main.js	1	js_global	doAjax	legacy/static/main.js:doAjax
+legacy/static/main.js	1	js_global	showError	legacy/static/main.js:showError

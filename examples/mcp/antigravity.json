@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "cgm-myapp": {
+      "command": "/path/to/cgm/.venv/bin/python",
+      "args": [
+        "/path/to/cgm/cgm.py",
+        "serve",
+        "--project",
+        "myapp"
+      ]
+    },
+    "cgm-otherapp": {
+      "command": "/path/to/cgm/.venv/bin/python",
+      "args": [
+        "/path/to/cgm/cgm.py",
+        "serve",
+        "--project",
+        "otherapp"
+      ]
+    }
+  }
+}
