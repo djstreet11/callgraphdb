@@ -1,4 +1,4 @@
-# PHP Code-Graph Memory (`cgm`) — Contributor and Agent Guide
+# CallGraphDB (`cgm`) — Contributor and Agent Guide
 
 Stable rules, commands and gotchas for anyone (human or AI agent) changing this repo.
 User docs are in `README.md`; how to *use* the graph is in `.claude/skills/cgm/SKILL.md`.

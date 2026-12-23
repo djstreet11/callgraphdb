@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cgm-code-graph"
+name = "callgraphdb"
 dynamic = ["version"]
 description = "Code graph for AI agents on large legacy PHP and JS/TS/Vue codebases: CLI, stdio MCP server, local dashboard."
 readme = "README.md"

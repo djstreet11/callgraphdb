@@ -1,4 +1,7 @@
-# PHP Code-Graph Memory (`cgm`)
+# CallGraphDB (`cgm`)
+
+**Code graph for AI agents on large PHP, Laravel and JS/TS/Vue codebases.** One Python file and a local
+SQLite index; no database server. The project is CallGraphDB, the command is `cgm`.
 
 A standalone, local code intelligence tool and MCP (Model Context Protocol) server for large PHP codebases. `cgm` parses PHP source files using Tree-sitter into an AST, extracts symbols and relationship edges, resolves inheritance hierarchies and call graphs in two passes (including lightweight receiver-type resolution), and persists everything into a queryable SQLite database.
 
@@ -13,7 +16,7 @@ files — rather than burning its context window on `grep` output.
 ## Quickstart
 
 ```bash
-pipx install .                                   # from a clone; or: uvx --from . cgm …
+pipx install git+https://github.com/djstreet11/callgraphdb   # or, from a clone: pipx install .
 cgm index myapp /path/to/project                 # ~25 s for 20k files; --incremental later
 cgm find "OrderService"                          # where is it defined
 cgm callers "App\Services\OrderService::save"   # what calls it

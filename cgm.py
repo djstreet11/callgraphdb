@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PHP Code-Graph Memory (cgm)
+CallGraphDB (cgm)
 A standalone local code intelligence index for PHP and JS/TS/Vue codebases.
 """
 
@@ -13117,7 +13117,7 @@ HTML_DASHBOARD = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PHP Code-Graph Memory — Dashboard</title>
+  <title>CallGraphDB — Dashboard</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -13705,7 +13705,7 @@ HTML_DASHBOARD = r"""<!DOCTYPE html>
     <div class="header-brand" onclick="navigateTo('/')">
       <div class="brand-icon">CGM</div>
       <div>
-        <div class="brand-title">PHP Code-Graph Memory</div>
+        <div class="brand-title">CallGraphDB</div>
         <div class="brand-subtitle">Local Intelligence Dashboard</div>
       </div>
     </div>
@@ -14028,7 +14028,7 @@ HTML_DASHBOARD = r"""<!DOCTYPE html>
     // Dashboard View
     function showDashboardView() {
       currentProject = null;
-      document.title = 'PHP Code-Graph Memory — Dashboard';
+      document.title = 'CallGraphDB — Dashboard';
       document.getElementById('view-dashboard').classList.remove('hidden');
       document.getElementById('view-project').classList.add('hidden');
       loadProjects();
@@ -14126,7 +14126,7 @@ HTML_DASHBOARD = r"""<!DOCTYPE html>
     // Project Detail View
     async function showProjectView(name) {
       currentProject = name;
-      document.title = `${name} — PHP Code-Graph Memory`;
+      document.title = `${name} — CallGraphDB`;
       document.getElementById('view-dashboard').classList.add('hidden');
       document.getElementById('view-project').classList.remove('hidden');
 
@@ -14934,7 +14934,7 @@ def run_ui(port: int = 8420):
         sys.exit(1)
 
     url = f"http://{host}:{port}/"
-    print(f"PHP Code-Graph Memory Dashboard running at {url}", flush=True)
+    print(f"CallGraphDB Dashboard running at {url}", flush=True)
     print("Bound strictly to 127.0.0.1 (localhost-only, zero network exposure).", flush=True)
     print("Host header restricted to localhost (DNS rebinding protection).", flush=True)
     print("Press Ctrl+C to stop.", flush=True)
@@ -18753,7 +18753,7 @@ SELFTEST_EXT_CHECKS: List[Tuple[str, str, Any]] = [
 def main():
     parser = argparse.ArgumentParser(
         prog='cgm.py',
-        description='PHP Code-Graph Memory (cgm) - Standalone PHP Code Intelligence Index'
+        description='CallGraphDB (cgm) - code graph for PHP and JS/TS/Vue codebases'
     )
     parser.add_argument('--version', action='version',
                         version=f"cgm {__version__} (index format {INDEX_FORMAT})")
