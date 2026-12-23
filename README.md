@@ -51,7 +51,7 @@ cgm serve --project myapp                        # stdio MCP server for an agent
 ### Installation
 ```bash
 pipx install .                 # installs the `cgm` command in its own venv
-cgm --version                  # cgm 0.1.0 (index format 3)
+cgm --version                  # cgm 0.1.1 (index format 3)
 cgm selftest
 ```
 

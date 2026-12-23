@@ -4,7 +4,7 @@ CallGraphDB (cgm)
 A standalone local code intelligence index for PHP and JS/TS/Vue codebases.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 import argparse
 import bisect
