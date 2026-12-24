@@ -1,7 +1,7 @@
 # CallGraphDB (`cgm`) — Contributor and Agent Guide
 
 Stable rules, commands and gotchas for anyone (human or AI agent) changing this repo.
-User docs are in `README.md`; how to *use* the graph is in `.claude/skills/cgm/SKILL.md`.
+The website is https://callgraphdb.pp.ua (its source is not in this repository). User docs are in `README.md`; how to *use* the graph is in `.claude/skills/cgm/SKILL.md`.
 
 ## 1. Working Rules
 

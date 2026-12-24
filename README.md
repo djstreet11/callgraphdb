@@ -3,6 +3,14 @@
 **Code graph for AI agents on large PHP, Laravel and JS/TS/Vue codebases.** One Python file and a local
 SQLite index; no database server. The project is CallGraphDB, the command is `cgm`.
 
+**Website: [callgraphdb.pp.ua](https://callgraphdb.pp.ua/)** ·
+[Getting started](https://callgraphdb.pp.ua/docs/getting-started/) ·
+[Connect an agent](https://callgraphdb.pp.ua/docs/connect-agent/) ·
+[Guides](https://callgraphdb.pp.ua/docs/) ·
+[Comparisons](https://callgraphdb.pp.ua/compare/) ·
+[Blog](https://callgraphdb.pp.ua/blog/) ·
+[FAQ](https://callgraphdb.pp.ua/faq/)
+
 A standalone, local code intelligence tool and MCP (Model Context Protocol) server for large PHP codebases. `cgm` parses PHP source files using Tree-sitter into an AST, extracts symbols and relationship edges, resolves inheritance hierarchies and call graphs in two passes (including lightweight receiver-type resolution), and persists everything into a queryable SQLite database.
 
 The whole tool is a **single portable file** (`cgm.py`) with a local **project
@@ -23,6 +31,11 @@ cgm callers "App\Services\OrderService::save"   # what calls it
 cgm code "App\Services\OrderService::save"      # just that method's source
 cgm serve --project myapp                        # stdio MCP server for an agent
 ```
+
+Step-by-step guides are on the website: [find callers](https://callgraphdb.pp.ua/docs/find-callers/),
+[read the results](https://callgraphdb.pp.ua/docs/reading-results/), [trace a chain](https://callgraphdb.pp.ua/docs/trace/),
+[update the index](https://callgraphdb.pp.ua/docs/update-index/), [use the dashboard](https://callgraphdb.pp.ua/docs/dashboard/).
+This README is the full reference.
 
 ## What it does
 

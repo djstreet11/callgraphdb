@@ -20,6 +20,12 @@ dependencies = [
     "mcp>=2.0,<3",
 ]
 
+[project.urls]
+Homepage = "https://callgraphdb.pp.ua/"
+Documentation = "https://callgraphdb.pp.ua/docs/"
+Repository = "https://github.com/djstreet11/callgraphdb"
+Issues = "https://github.com/djstreet11/callgraphdb/issues"
+
 [project.scripts]
 cgm = "cgm:main"
 
