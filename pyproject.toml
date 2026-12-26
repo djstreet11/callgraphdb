@@ -21,8 +21,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://callgraphdb.pp.ua/"
-Documentation = "https://callgraphdb.pp.ua/docs/"
+Homepage = "https://callgraphdb.com/"
+Documentation = "https://callgraphdb.com/docs/"
 Repository = "https://github.com/djstreet11/callgraphdb"
 Issues = "https://github.com/djstreet11/callgraphdb/issues"
 
